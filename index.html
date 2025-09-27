@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Cửa hàng ZenShop</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top-nav">
+    <div class="logo" tabindex="0">ZenShop</div>
+    <form class="search-form" role="search" aria-label="Tìm kiếm sản phẩm">
+      <input type="search" id="search-input" placeholder="Tìm sản phẩm..." aria-label="Tìm kiếm theo tên" autocomplete="off">
+    </form>
+    <button class="cart-button" aria-label="Mở giỏ hàng" aria-haspopup="true">
+      🛒 <span id="cart-count" aria-live="polite">0</span>
+    </button>
+  </header>
+
+  <main>
+    <section class="filters" aria-labelledby="filter-heading">
+      <h2 id="filter-heading">Bộ lọc</h2>
+      <div class="filter-group">
+        <label for="price-min">Giá từ</label>
+        <input type="number" id="price-min" min="0" placeholder="0">
+      </div>
+      <div class="filter-group">
+        <label for="price-max">Đến</label>
+        <input type="number" id="price-max" min="0" placeholder="5000000">
+      </div>
+      <div class="filter-group">
+        <label for="sort-select">Sắp xếp</label>
+        <select id="sort-select" aria-label="Sắp xếp theo giá">
+          <option value="default">Mặc định</option>
+          <option value="asc">Giá tăng dần</option>
+          <option value="desc">Giá giảm dần</option>
+        </select>
+      </div>
+      <button id="filter-reset" class="secondary-button">Đặt lại</button>
+    </section>
+
+    <section class="product-grid" id="product-list" aria-live="polite">
+      <!-- Cards được render bằng JS -->
+    </section>
+  </main>
+
+  <!-- Modal chi tiết sản phẩm -->
+  <div class="modal" id="product-modal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-content">
+      <button class="close-button" id="modal-close" aria-label="Đóng chi tiết sản phẩm">×</button>
+      <img id="modal-image" src="" alt="">
+      <div class="modal-info">
+        <h3 id="modal-title"></h3>
+        <p id="modal-description"></p>
+        <p class="modal-price" id="modal-price"></p>
+        <button id="modal-add-to-cart" class="primary-button">Thêm vào giỏ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sidebar giỏ hàng -->
+  <aside class="cart-sidebar" id="cart-sidebar" aria-labelledby="cart-title" aria-hidden="true">
+    <div class="cart-header">
+      <h2 id="cart-title">Giỏ hàng</h2>
+      <button class="close-button" id="cart-close" aria-label="Đóng giỏ hàng">×</button>
+    </div>
+    <div id="cart-items" class="cart-items">
+      <!-- Item render bằng JS -->
+    </div>
+    <div class="cart-footer">
+      <div class="cart-total">
+        Tổng: <span id="cart-total">0₫</span>
+      </div>
+      <button id="checkout-button" class="primary-button">Thanh toán</button>
+    </div>
+  </aside>
+
+  <!-- Modal thanh toán -->
+  <div class="modal" id="checkout-modal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-content checkout-content">
+      <button class="close-button" id="checkout-close" aria-label="Đóng thanh toán">×</button>
+      <h3>Thông tin thanh toán</h3>
+      <form id="checkout-form">
+        <label for="customer-name">Họ và tên</label>
+        <input id="customer-name" name="name" type="text" required>
+
+        <label for="customer-email">Email</label>
+        <input id="customer-email" name="email" type="email" required>
+
+        <label for="customer-address">Địa chỉ</label>
+        <textarea id="customer-address" name="address" rows="3" required></textarea>
+
+        <button type="submit" class="primary-button">Xác nhận</button>
+      </form>
+      <p id="checkout-success" class="success-message" role="status" aria-live="polite"></p>
+    </div>
+  </div>
+
+  <div class="overlay" id="overlay" hidden></div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
